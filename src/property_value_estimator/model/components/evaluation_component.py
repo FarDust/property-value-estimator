@@ -7,7 +7,7 @@ from kfp.dsl import Dataset, Model, Metrics, HTML
 from typing import NamedTuple
 
 
-@dsl.component(base_image="python:3.10-slim", packages_to_install=["."])
+@dsl.component(base_image="python:3.13-slim", packages_to_install=["."])
 def evaluate_model_component(
     trained_model: Model,
     test_dataset: Dataset,
