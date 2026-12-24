@@ -22,7 +22,7 @@ The model uses a combination of:
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.13 (3.12 also works); uv installs it if it is missing
 - uv package manager
 
 ### Installation
@@ -91,7 +91,7 @@ Training results and model metrics are tracked in MLflow and stored in the `pipe
 To check experiment tracking, run:
 
 ```fish
-mlflow ui --port 5051
+MLFLOW_ALLOW_FILE_STORE=true uv run mlflow ui --backend-store-uri ./mlruns --port 5051
 ```
 Then open [http://localhost:5051](http://localhost:5051) in your browser.
 

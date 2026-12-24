@@ -7,7 +7,7 @@ from kfp.dsl import Dataset
 from typing import NamedTuple, List
 
 @dsl.component(
-    base_image="python:3.10-slim",
+    base_image="python:3.13-slim",
     packages_to_install=[
         "."
     ]
