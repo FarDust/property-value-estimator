@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 
+from property_value_estimator.core.config import FEATURE_COLUMNS
 from property_value_estimator.core.settings import settings
 from property_value_estimator.infrastructure.db.entities.raw.zipcode_demographics import RawZipcodeDemographics
 from property_value_estimator.infrastructure.models import ModelClient
@@ -54,6 +55,9 @@ def get_db():
 def get_model_client() -> ModelClient:
     return ModelClient()
 
+# The demographics that training uses; the model rejects a request that lacks one of its columns.
+DEMOGRAPHIC_COLUMNS = [c for c in FEATURE_COLUMNS if c in RawZipcodeDemographics.__table__.columns]
+
 # Helper functions
 def get_demographics(db: Session, zipcode: int):
     demo = db.query(RawZipcodeDemographics).filter(RawZipcodeDemographics.zipcode == str(zipcode)).first()
@@ -61,13 +65,7 @@ def get_demographics(db: Session, zipcode: int):
     if not demo:
         raise ValueError(f"No demographic data found for zipcode {zipcode}")
     
-    return {
-        "medn_hshld_incm_amt": demo.medn_hshld_incm_amt,
-        "per_urbn": demo.per_urbn,
-        "per_sbrbn": demo.per_sbrbn,
-        "per_bchlr": demo.per_bchlr,
-        "per_prfsnl": demo.per_prfsnl,
-    }
+    return {column: getattr(demo, column) for column in DEMOGRAPHIC_COLUMNS}
 
 # Endpoints
 @app.get("/")

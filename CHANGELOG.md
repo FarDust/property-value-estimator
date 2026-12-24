@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Send the model service every demographic column that training uses. Before, `/predict` failed with every model that needs them, among them the latest one.
+
 ## 0.2.0
 
 - Require Python 3.12 or newer and pin 3.13. See `docs/adr/python_313_dependencies_adr.md`.
