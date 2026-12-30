@@ -41,7 +41,7 @@ def get_component_info() -> List[Tuple[str, Any, str]]:
     return PIPELINE_COMPONENTS.copy()
 
 
-def create_pipeline_with_custom_image(base_image: str = "python:3.10-slim"):
+def create_pipeline_with_custom_image(base_image: str = "python:3.13-slim"):
     """
     Factory function to create a pipeline with custom base image for components
     
@@ -58,7 +58,7 @@ def create_pipeline_with_custom_image(base_image: str = "python:3.10-slim"):
     from property_value_estimator.model.components.serving_component import serving_component
     
     # Override base_image for all components if not using default
-    if base_image != "python:3.10-slim":
+    if base_image != "python:3.13-slim":
         for component in [data_loader_component, split_data_component, train_model_component, 
                          evaluate_model_component, serving_component, feature_processor_component]:
             if hasattr(component, 'component_spec') and hasattr(component.component_spec, 'implementation'):

@@ -1,4 +1,7 @@
-FROM python:3.10-slim AS build
+# The served model needs the Python that saved it: use 3.10 for models from before 0.2.0.
+ARG MODEL_PYTHON=3.13
+
+FROM python:3.13-slim AS build
 
 RUN apt-get update && apt-get install -y \
 	curl \
@@ -19,7 +22,7 @@ RUN uv pip install --system -e .
 
 RUN property-value-estimator-model copy-model /app/model
 
-FROM python:3.10-slim
+FROM python:${MODEL_PYTHON}-slim
 
 RUN apt-get update && apt-get install -y \
     curl \

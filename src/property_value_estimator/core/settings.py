@@ -2,13 +2,22 @@
 Module for environment variable management
 """
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class DatabaseSettings(BaseModel):
     """Database configuration settings."""
     uri: str = "sqlite:///./property_estimator.db"
+
+    @field_validator("uri")
+    @classmethod
+    def use_psycopg2_driver(cls, v: str) -> str:
+        """Name psycopg2, the installed driver: SQLAlchemy 2.1 reads postgresql:// as psycopg 3."""
+        prefix = "postgresql://"
+        if v.startswith(prefix):
+            return f"postgresql+psycopg2://{v.removeprefix(prefix)}"
+        return v
 
 
 class ApiSettings(BaseModel):

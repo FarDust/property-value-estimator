@@ -71,7 +71,9 @@ class MLflowRegistry(BaseModel):
             log_model_kwargs = {
                 "sk_model": model,
                 "name": self.artifact_path,
-                "registered_model_name": model_name
+                "registered_model_name": model_name,
+                # MLflow now defaults to skops, which rejects XGBoost models.
+                "serialization_format": mlflow_sklearn.SERIALIZATION_FORMAT_CLOUDPICKLE,
             }
             
             if signature is not None:

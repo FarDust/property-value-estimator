@@ -19,6 +19,8 @@ services:
     build:
       context: .
       dockerfile: docker/model/Dockerfile.model
+      args:
+        MODEL_PYTHON: ${MODEL_PYTHON:-3.13}
     ports:
       - "5000:5000"
 
