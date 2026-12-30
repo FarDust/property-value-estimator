@@ -109,6 +109,12 @@ To build and start all services in the background:
 docker compose up -d --build
 ```
 
+The model image runs Python 3.13. For a model saved before 0.2.0, train it again or build with Python 3.10:
+
+```fish
+MODEL_PYTHON=3.10 docker compose up -d --build
+```
+
 - The FastAPI prediction service will be available at [http://localhost:8000](http://localhost:8000)
 - The MLflow model API will be available at [http://localhost:5000](http://localhost:5000)
 

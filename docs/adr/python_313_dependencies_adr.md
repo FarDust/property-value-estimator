@@ -24,7 +24,7 @@ The project ran on Python 3.10 with scikit-learn 1.3 and pandas 2.1 pinned. Proj
 ## Consequences
 
 - kfp and MLflow hold back `protobuf` (below 7), `urllib3` (2.8.0) and `pyarrow` (below 27), so these three are not shared with the other projects.
-- Models saved before 0.2.0 load and predict the same in this environment. Their own `requirements.txt` pins packages for Python 3.10, so their Docker image needs `--build-arg MODEL_PYTHON=3.10`.
+- Models saved before 0.2.0 load and predict the same in this environment. Their own `requirements.txt` pins packages for Python 3.10, so their Docker image needs `--build-arg MODEL_PYTHON=3.10`, or `MODEL_PYTHON=3.10` in the environment of `docker compose`.
 - A model trained now differs slightly from one trained before: R² 0.8446 instead of 0.8449 on the same split.
 - MLflow keeps the file store in maintenance mode, so the move to a database is still to come.
 
